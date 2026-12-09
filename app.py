@@ -147,11 +147,15 @@ if "target_address" in st.session_state and api_key:
 
             comp_count = len(df_filtered)
             # オープンデータ自動読込枠（次のステップでファイルを置くと自動点灯）
-            total_pop, day_pop = None, None
+          try:
     _mp = pd.read_parquet("data/mesh_pop.parquet") if os.path.exists("data/mesh_pop.parquet") else None
-    _mp = pd.read_parquet("data/mesh_pop.parquet") if os.path.exists("data/mesh_pop.parquet") else None
+except Exception:
+    _mp = None
     if os.path.exists("data/mesh_pop.parquet"):
-        mp_df = pd.read_parquet("data/mesh_pop.parquet")
+        try:
+            mp_df = pd.read_parquet("data/mesh_pop.parquet")
+        except Exception:
+            mp_df = pd.DataFrame()
         dlat = radius / 111000.0 + 0.01
         dlng = radius / 91000.0 + 0.01
         sub = mp_df[(mp_df["lat"].between(geo["lat"] - dlat, geo["lat"] + dlat)) & (mp_df["lng"].between(geo["lng"] - dlng, geo["lng"] + dlng))].copy()

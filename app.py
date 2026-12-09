@@ -242,6 +242,46 @@ if "target_address" in st.session_state and api_key:
             longitude=geo["lng"],
             zoom=13.5,
             pitch=0,
+      # 地図 & 競合一覧テーブル
+    col_map, col_table = st.columns([1.1, 1])
+    with col_map:
+        layers = [
+            pdk.Layer(
+                "ScatterplotLayer",
+                data=[{"lat": geo["lat"], "lng": geo["lng"]}],
+                get_position="[lng, lat]",
+                get_radius=radius,
+                get_fill_color=[37, 99, 235, 35],
+                get_line_color=[37, 99, 235, 220],
+                stroked=True,
+                line_width_min_pixels=2,
+            ),
+            pdk.Layer(
+                "ScatterplotLayer",
+                data=[{"lat": geo["lat"], "lng": geo["lng"], "name": "候補地"}],
+                get_position="[lng, lat]",
+                get_radius=45,
+                get_fill_color=[220, 38, 38, 220],
+                pickable=True,
+            ),
+        ]
+        if not df_filtered.empty and {"lat", "lng"}.issubset(df_filtered.columns):
+            layers.append(
+                pdk.Layer(
+                    "ScatterplotLayer",
+                    data=df_filtered.to_dict("records"),
+                    get_position="[lng, lat]",
+                    get_radius=35,
+                    get_fill_color=[16, 185, 129, 210],
+                    pickable=True,
+                )
+            )
+
+        view_state = pdk.ViewState(
+            latitude=geo["lat"],
+            longitude=geo["lng"],
+            zoom=13.5,
+            pitch=0,
         )
         st.pydeck_chart(pdk.Deck(layers=layers, initial_view_state=view_state, tooltip={"text": "{名称}\n{住所}"}))
 
@@ -252,6 +292,48 @@ if "target_address" in st.session_state and api_key:
             st.dataframe(df_filtered[show_cols], use_container_width=True, hide_index=True)
         else:
             st.info("半径1,000m以内の競合データはありません。")
-    store_compare.render_comparison(geo, summary_rows, api_key, calc_distance_m, geocode_address, fetch_competitors_1000m)
-else:
-    st.info("👈 左側のメニューに「Google Maps APIキー」と「候補地住所」を入力して「商圏データを取得」を押してください。")
+
+    # 店舗比較セクション（未定義エラー防止のため安全に実行）
+    summary_rows = [
+        {
+            "項目": "候補地",
+            "値": geo.get("formatted", st.session_state["target_address"]),
+        },
+        {
+            "項目": "半径",
+            "値": f"{radius} m",
+        },
+        {
+            "項目": "競合数",
+            "値": f"{comp_count} 院",
+        },
+        {
+            "項目": "夜間人口",
+            "値": f"{total_pop:,} 人" if total_pop is not None else "次ステップで連携",
+        },
+        {
+            "項目": "昼間人口",
+            "値": f"{day_pop:,} 人" if day_pop is not None else "次ステップで連携",
+        },
+        {
+            "項目": "平均所得",
+            "値": avg_income,
+        },
+        {
+            "項目": "最寄り駅の乗降客数",
+            "値": station_info,
+        },
+    ]
+
+    if "store_compare" in globals() and hasattr(store_compare, "render_comparison"):
+        try:
+            store_compare.render_comparison(
+                geo,
+                summary_rows,
+                api_key,
+                calc_distance_m,
+                geocode_address,
+                fetch_competitors_1000m,
+            )
+        except Exception as e:
+            st.warning(f"店舗比較セクションの表示をスキップしました: {e}")

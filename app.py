@@ -237,47 +237,7 @@ if "target_address" in st.session_state and api_key:
                 )
             )
 
-        view_state = pdk.ViewState(
-            latitude=geo["lat"],
-            longitude=geo["lng"],
-            zoom=13.5,
-            pitch=0,
-      # 地図 & 競合一覧テーブル
-    col_map, col_table = st.columns([1.1, 1])
-    with col_map:
-        layers = [
-            pdk.Layer(
-                "ScatterplotLayer",
-                data=[{"lat": geo["lat"], "lng": geo["lng"]}],
-                get_position="[lng, lat]",
-                get_radius=radius,
-                get_fill_color=[37, 99, 235, 35],
-                get_line_color=[37, 99, 235, 220],
-                stroked=True,
-                line_width_min_pixels=2,
-            ),
-            pdk.Layer(
-                "ScatterplotLayer",
-                data=[{"lat": geo["lat"], "lng": geo["lng"], "name": "候補地"}],
-                get_position="[lng, lat]",
-                get_radius=45,
-                get_fill_color=[220, 38, 38, 220],
-                pickable=True,
-            ),
-        ]
-        if not df_filtered.empty and {"lat", "lng"}.issubset(df_filtered.columns):
-            layers.append(
-                pdk.Layer(
-                    "ScatterplotLayer",
-                    data=df_filtered.to_dict("records"),
-                    get_position="[lng, lat]",
-                    get_radius=35,
-                    get_fill_color=[16, 185, 129, 210],
-                    pickable=True,
-                )
-            )
-
-        view_state = pdk.ViewState(
+      view_state = pdk.ViewState(
             latitude=geo["lat"],
             longitude=geo["lng"],
             zoom=13.5,
@@ -293,7 +253,7 @@ if "target_address" in st.session_state and api_key:
         else:
             st.info("半径1,000m以内の競合データはありません。")
 
-    # 店舗比較セクション（未定義エラー防止のため安全に実行）
+    # 店舗比較セクション
     summary_rows = [
         {
             "項目": "候補地",

@@ -72,9 +72,9 @@ def fetch_competitors_1000m(lat: float, lng: float, api_key: str):
             }
         },
     }
-    try:
+  try:
         res = requests.post(url, headers=headers, json=payload, timeout=20)
-if not res.ok:
+        if not res.ok:
             return pd.DataFrame(), f"{res.status_code} {res.reason}: {res.text}"
         res.raise_for_status()
         data = res.json()

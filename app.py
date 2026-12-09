@@ -114,13 +114,13 @@ with st.sidebar:
                 st.session_state["api_key"] = api_key_in.strip()
             api_key = st.session_state.get("api_key", "")
             addr_in = st.text_input(
-                    "候補地住所",
-                    value=st.session_state.get("target_address", ""),
-                    placeholder="例：大阪府大阪市天王寺区...",
-                )
-                submitted = st.form_submit_button("商圏データを取得")
-                if submitted and addr_in.strip():
-                    st.session_state["target_address"] = addr_in.strip()
+                "候補地住所",
+                value=st.session_state.get("target_address", ""),
+                placeholder="例：大阪府大阪市天王寺区...",
+            )
+            submitted = st.form_submit_button("商圏データを取得")
+            if submitted and addr_in.strip():
+                st.session_state["target_address"] = addr_in.strip()
 if "target_address" in st.session_state and api_key:
     with st.spinner("データを取得・集計しています..."):
         geo, geo_err = geocode_address(st.session_state["target_address"], api_key)

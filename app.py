@@ -136,7 +136,7 @@ if "target_address" in st.session_state and api_key:
             st.error(f"競合検索エラー（Places API New）: {places_err}")
             st.stop()
         else:
-           if not df_all.empty:
+            if not df_all.empty:
                 only_direct = False
                 base_df = df_all[df_all["is_direct"]] if only_direct else df_all
                 radius = 1000

@@ -135,15 +135,14 @@ if "target_address" in st.session_state and api_key:
         if places_err:
             st.error(f"競合検索エラー（Places API New）: {places_err}")
             st.stop()
-       else:
-                if not df_all.empty:
-                    only_direct = False
-                    base_df = df_all[df_all["is_direct"]] if only_direct else df_all
-                    df_filtered = base_df[base_df["距離(m)"] <= radius].sort_values("距離(m)").copy()
-                else:
-                    base_df = pd.DataFrame()
-                    df_filtered = pd.DataFrame()
-
+      else:
+            if not df_all.empty:
+                only_direct = False
+                base_df = df_all[df_all["is_direct"]] if only_direct else df_all
+                df_filtered = base_df[base_df["距離(m)"] <= radius].sort_values("距離(m)").copy()
+            else:
+                base_df = pd.DataFrame()
+                df_filtered = pd.DataFrame()
             comp_count = len(df_filtered)
 
             # オープンデータ自動読込枠（次のステップでファイルを置くと自動点灯）

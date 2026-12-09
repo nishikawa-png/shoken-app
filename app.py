@@ -71,8 +71,8 @@ def fetch_competitors_1000m(lat: float, lng: float, api_key: str):
                 "radius": 1000.0,
             }
         },
-    }
-  try:
+  }
+    try:
         res = requests.post(url, headers=headers, json=payload, timeout=20)
         if not res.ok:
             return pd.DataFrame(), f"{res.status_code} {res.reason}: {res.text}"

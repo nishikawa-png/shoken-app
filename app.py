@@ -228,13 +228,13 @@ if "target_address" in st.session_state and api_key:
     st.subheader(f"📌 {geo['formatted']}（{geo['muni']} / 半径{radius}m）")
 
     # KPIカード表示
-    comb_pop = (total_pop + day_pop) if (total_pop is not None and day_pop is not None) else None
-    c1, c2, c3, c4, c5_top = st.columns(5)
-    c1.metric("競合数", f"{comp_count} 院", "直接競合のみ" if only_direct else "整体等を含む")
-    c2.metric("夜間人口", f"{total_pop:,} 人" if total_pop is not None else "次ステップで連携")
-    c3.metric("昼間人口", f"{day_pop:,} 人 ({day_ratio*100:.1f}%)" if (day_pop is not None and day_ratio) else "次ステップで連携")
-    c4.metric("総人口（夜間＋昼間）", f"{comb_pop:,} 人" if comb_pop is not None else "次ステップで連携")
-   c5_top.metric("総人口/競合数", f"{int(comb_pop / comp_count):,} 人/院" if (comb_pop is not None and comp_count > 0) else "次ステップで自動計算")
+            comb_pop = (total_pop + day_pop) if (total_pop is not None and day_pop is not None) else None
+            c1, c2, c3, c4, c5_top = st.columns(5)
+            c1.metric("競合数", f"{comp_count} 院", "直接競合のみ" if only_direct else "整体等を含む")
+            c2.metric("夜間人口", f"{total_pop:,} 人" if total_pop is not None else "次ステップで連携")
+            c3.metric("昼間人口", f"{day_pop:,} 人 ({day_ratio*100:.1f}%)" if (day_pop is not None and day_ratio) else "次ステップで連携")
+            c4.metric("総人口（夜間+昼間）", f"{comb_pop:,} 人" if comb_pop is not None else "次ステップで連携")
+            c5_top.metric("総人口/競合数", f"{int(comb_pop / comp_count):,} 人/院" if (comb_pop is not None and comp_count > 0) else "次ステップで自動計算")
 
             c5, c6 = st.columns(2)
             avg_income = locals().get("avg_income", "次ステップで連携")

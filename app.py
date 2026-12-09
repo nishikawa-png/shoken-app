@@ -137,7 +137,8 @@ if "target_address" in st.session_state and api_key:
             st.stop()
         else:
             if not df_all.empty:
-                base_df = df_all[df_all["is_direct"]] if only_direct else df_all
+                only_direct = False
+            base_df = df_all[df_all["is_direct"]] if only_direct else df_all
                 df_filtered = base_df[base_df["距離(m)"] <= radius].sort_values("距離(m)").copy()
             else:
                 base_df = pd.DataFrame()

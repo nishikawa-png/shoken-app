@@ -236,12 +236,11 @@ if "target_address" in st.session_state and api_key:
     c4.metric("総人口（夜間＋昼間）", f"{comb_pop:,} 人" if comb_pop is not None else "次ステップで連携")
     c5_top.metric("総人口／競合数", f"{int(comb_pop / comp_count):,} 人/院" if (comb_pop is not None and comp_count > 0) else "次ステップで自動計算")
     
-    c5, c6 = st.columns(2)
-   avg_income = locals().get("avg_income", "次ステップで連携")
-c5.metric(f"平均所得 ({geo['muni_tax']}) ", avg_income)
-    c6.metric("最寄り駅の乗降客数", station_info)
-
-    # 地図 ＆ 競合一覧テーブル
+   c5, c6 = st.columns(2)
+            avg_income = locals().get("avg_income", "次ステップで連携")
+            station_info = locals().get("station_info", "次ステップで連携")
+            c5.metric(f"平均所得 ({geo['muni_tax']}) ", avg_income)
+            c6.metric("最寄り駅の乗降客数", station_info)
     col_map, col_table = st.columns([1.1, 1])
     with col_map:
         layers = [

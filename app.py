@@ -62,7 +62,7 @@ def fetch_competitors_1000m(lat: float, lng: float, api_key: str):
         "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.location,places.types",
     }
     payload = {
-        "includedTypes": ["physiotherapist", "chiropractor", "spa", "health"],
+"includedTypes": ["physiotherapist", "chiropractor", "spa"],
         "maxResultCount": 20,
         "languageCode": "ja",
         "locationRestriction": {
@@ -74,6 +74,8 @@ def fetch_competitors_1000m(lat: float, lng: float, api_key: str):
     }
     try:
         res = requests.post(url, headers=headers, json=payload, timeout=20)
+if not res.ok:
+            return pd.DataFrame(), f"{res.status_code} {res.reason}: {res.text}"
         res.raise_for_status()
         data = res.json()
     except Exception as e:

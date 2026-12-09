@@ -225,9 +225,9 @@ if "target_address" in st.session_state and api_key:
                 day_ratio = _d180[_k] / _n100[_k]
                 day_pop = int(round(total_pop * day_ratio))
                 break
-    st.subheader(f"📌 {geo['formatted']}（{geo['muni']} / 半径{radius}m）")
+ st.subheader(f"📍 {geo['formatted']} ({geo['muni']} / 半径{radius}m) ")
 
-    # KPIカード表示
+            # KPIカード表示
             comb_pop = (total_pop + day_pop) if (total_pop is not None and day_pop is not None) else None
             c1, c2, c3, c4, c5_top = st.columns(5)
             c1.metric("競合数", f"{comp_count} 院", "直接競合のみ" if only_direct else "整体等を含む")

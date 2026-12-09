@@ -222,10 +222,11 @@ if "target_address" in st.session_state and api_key:
         _cands.sort(key=len, reverse=True)
         for _k in _cands:
             if _k in _d180 and _n100[_k] > 0:
-                day_ratio = _d180[_k] / _n100[_k]
-                day_pop = int(round(total_pop * day_ratio))
-                break
- st.subheader(f"📍 {geo['formatted']} ({geo['muni']} / 半径{radius}m) ")
+              day_ratio = _a150[_K] / _n150[_K]
+            day_pop = int(round(total_pop * day_ratio))
+            break
+
+            st.subheader(f"📍 {geo['formatted']} ({geo['muni']} / 半径{radius}m) ")
 
             # KPIカード表示
             comb_pop = (total_pop + day_pop) if (total_pop is not None and day_pop is not None) else None
